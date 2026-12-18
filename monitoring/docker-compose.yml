@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: bench-postgres
+    environment:
+      POSTGRES_DB: benchmarkdb
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: bench_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ../sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+
+  prometheus:
+    image: prom/prometheus:v2.52.0
+    container_name: bench-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+  influxdb:
+    image: influxdb:2.7
+    container_name: bench-influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: adminpassword
+      DOCKER_INFLUXDB_INIT_ORG: perf
+      DOCKER_INFLUXDB_INIT_BUCKET: jmeter
+
+  grafana:
+    image: grafana/grafana:11.0.0
+    container_name: bench-grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+      - influxdb
