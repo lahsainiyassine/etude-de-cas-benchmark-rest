@@ -16,3 +16,9 @@ Comparaison de trois implémentations Java/Spring Boot sur le même modèle rela
 2. Générer le jeu de données CSV/JSON : `python scripts/generate_dataset.py`.
 3. Exécuter les plans JMeter dans `jmeter/` (`01_read_heavy.jmx`, `02_join_filter.jmx`, `03_mixed.jmx`, `04_heavy_body.jmx`).
 4. Consulter l'analyse et les tableaux T0–T7 dans `RAPPORT_BENCHMARK.md`.
+
+## Capture d'écran d'exécution
+
+Commande exécutée : `.\mvnw.cmd test (Variantes A, C, D)`
+
+![Capture d'exécution - etude-de-cas-benchmark-rest](screenshots/execution.png)
