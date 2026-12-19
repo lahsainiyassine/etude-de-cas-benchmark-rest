@@ -17,8 +17,20 @@ Comparaison de trois implémentations Java/Spring Boot sur le même modèle rela
 3. Exécuter les plans JMeter dans `jmeter/` (`01_read_heavy.jmx`, `02_join_filter.jmx`, `03_mixed.jmx`, `04_heavy_body.jmx`).
 4. Consulter l'analyse et les tableaux T0–T7 dans `RAPPORT_BENCHMARK.md`.
 
-## Capture d'écran d'exécution
 
-Commande exécutée : `.\mvnw.cmd test (Variantes A, C, D)`
+## Captures d'écran d'exécution
 
-![Capture d'exécution - etude-de-cas-benchmark-rest](screenshots/execution.png)
+### 1. Génération du dataset de test (`2000` catégories, `100 000` items)
+![Génération du dataset de test (`2000` catégories, `100 000` items)](screenshots/01-generation-dataset.png)
+
+### 2. Exécution live Variante A — Jersey + Hibernate (`:8081`)
+![Exécution live Variante A — Jersey + Hibernate (`:8081`)](screenshots/02-variant-a-jersey-live.png)
+
+### 3. Exécution live Variante C — Spring `@RestController` (`:8082`)
+![Exécution live Variante C — Spring `@RestController` (`:8082`)](screenshots/03-variant-c-spring-rest-live.png)
+
+### 4. Exécution live Variante D — Spring Data REST (`:8083`)
+![Exécution live Variante D — Spring Data REST (`:8083`)](screenshots/04-variant-d-data-rest-live.png)
+
+### 5. Suite de tests multi-variantes (`A`, `C`, `D`)
+![Suite de tests multi-variantes (`A`, `C`, `D`)](screenshots/05-tests-et-comparatif.png)
